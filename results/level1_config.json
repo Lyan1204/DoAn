@@ -1,0 +1,41 @@
+{
+  "python": "3.14.7",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": 42,
+  "features": [
+    "S1_Temp",
+    "S2_Temp",
+    "S3_Temp",
+    "S4_Temp",
+    "S1_Light",
+    "S2_Light",
+    "S3_Light",
+    "S4_Light",
+    "S1_Sound",
+    "S2_Sound",
+    "S3_Sound",
+    "S4_Sound",
+    "S5_CO2",
+    "S5_CO2_Slope",
+    "S6_PIR",
+    "S7_PIR"
+  ],
+  "train_option": "A+B",
+  "train_counts": [
+    6477,
+    459,
+    655,
+    493
+  ],
+  "test_counts": [
+    1751,
+    0,
+    93,
+    201
+  ],
+  "rf": "RandomForestClassifier(n_estimators=300, random_state=seed, other=default)",
+  "knn": "StandardScaler -> KNeighborsClassifier(n_neighbors=5, other=default)"
+}

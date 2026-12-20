@@ -1,0 +1,104 @@
+n_features = 16 ['S1_Temp', 'S2_Temp', 'S3_Temp', 'S4_Temp', 'S1_Light', 'S2_Light', 'S3_Light', 'S4_Light', 'S1_Sound', 'S2_Sound', 'S3_Sound', 'S4_Sound', 'S5_CO2', 'S5_CO2_Slope', 'S6_PIR', 'S7_PIR']
+
+== describe ==
+                  min      25%     50%     75%       max     mean      std
+S1_Temp        24.940   25.190   25.38   25.63    26.380   25.454    0.351
+S2_Temp        24.750   25.190   25.38   25.63    29.000   25.546    0.586
+S3_Temp        24.440   24.690   24.94   25.38    26.190   25.057    0.427
+S4_Temp        24.940   25.440   25.75   26.00    26.560   25.754    0.356
+S1_Light        0.000    0.000    0.00   12.00   165.000   25.445   51.011
+S2_Light        0.000    0.000    0.00   14.00   258.000   26.016   67.304
+S3_Light        0.000    0.000    0.00   50.00   280.000   34.248   58.401
+S4_Light        0.000    0.000    0.00   22.00    74.000   13.220   19.602
+S1_Sound        0.060    0.070    0.08    0.08     3.880    0.168    0.317
+S2_Sound        0.040    0.050    0.05    0.06     3.440    0.120    0.267
+S3_Sound        0.040    0.060    0.06    0.07     3.670    0.158    0.414
+S4_Sound        0.050    0.060    0.08    0.10     3.400    0.104    0.121
+S5_CO2        345.000  355.000  360.00  465.00  1270.000  460.860  199.965
+S5_CO2_Slope   -6.296   -0.046    0.00    0.00     8.981   -0.005    1.165
+S6_PIR          0.000    0.000    0.00    0.00     1.000    0.090    0.286
+S7_PIR          0.000    0.000    0.00    0.00     1.000    0.080    0.271
+
+nunique: {'S1_Temp': 24, 'S2_Temp': 69, 'S3_Temp': 29, 'S4_Temp': 27, 'S1_Light': 68, 'S2_Light': 82, 'S3_Light': 177, 'S4_Light': 75, 'S1_Sound': 231, 'S2_Sound': 185, 'S3_Sound': 258, 'S4_Sound': 106, 'S5_CO2': 186, 'S5_CO2_Slope': 1579, 'S6_PIR': 2, 'S7_PIR': 2}
+
+PIR rate (fraction 1) overall / by label:
+                      S6_PIR  S7_PIR
+Room_Occupancy_Count                
+0                      0.002   0.001
+1                      0.344   0.041
+2                      0.479   0.428
+3                      0.543   0.656
+light==0 fraction: {'S1_Light': np.float64(0.577), 'S2_Light': np.float64(0.577), 'S3_Light': np.float64(0.552), 'S4_Light': np.float64(0.553)}
+
+== Median of features for label 0, by session (domain shift check) ==
+      S1_Temp  S3_Temp  S1_Light  S2_Light  S1_Sound  S5_CO2  S5_CO2_Slope  S6_PIR  S7_PIR
+sess                                                                                      
+A       25.31    24.81       0.0       0.0      0.07   365.0        -0.012     0.0     0.0
+B       25.31    25.00       0.0       0.0      0.08   355.0         0.000     0.0     0.0
+C       25.19    24.75       0.0       0.0      0.07   345.0         0.000     0.0     0.0
+
+Median of features for label 0 vs 1/2/3 within A:
+                      S1_Temp  S3_Temp  S1_Light  S2_Light  S1_Sound  S5_CO2  S6_PIR  S7_PIR
+Room_Occupancy_Count                                                                        
+0                       25.31    24.81       0.0       0.0      0.07   365.0     0.0     0.0
+1                       25.88    25.50     120.0      33.0      0.26   440.0     0.0     0.0
+2                       26.13    25.63     119.0      26.0      0.58   645.0     0.0     0.0
+3                       26.25    25.94     150.0     236.0      0.48   950.0     1.0     1.0
+
+Median by label within C:
+                      S1_Temp  S3_Temp  S1_Light  S2_Light  S1_Sound  S5_CO2  S6_PIR  S7_PIR
+Room_Occupancy_Count                                                                        
+0                       25.19    24.75       0.0       0.0      0.07   345.0     0.0     0.0
+2                       25.94    25.81     146.0     230.0      0.31   830.0     1.0     1.0
+3                       25.75    25.69       7.0       7.0      0.26   530.0     1.0     1.0
+
+== Spearman with label ==
+S1_Light        0.719
+S2_Light        0.713
+S2_Sound        0.675
+S3_Light        0.662
+S3_Sound        0.649
+S6_PIR          0.646
+S1_Sound        0.639
+S7_PIR          0.638
+S1_Temp         0.589
+S5_CO2          0.581
+S3_Temp         0.558
+S2_Temp         0.547
+S5_CO2_Slope    0.543
+S4_Temp         0.528
+S4_Light        0.499
+S4_Sound        0.360
+Name: Room_Occupancy_Count, dtype: float64
+
+== Spearman between features: pairs with |rho|>=0.9 ==
+('S1_Temp', 'S2_Temp', np.float64(0.97))
+('S1_Temp', 'S3_Temp', np.float64(0.951))
+('S2_Temp', 'S3_Temp', np.float64(0.934))
+('S1_Light', 'S2_Light', np.float64(0.998))
+('S1_Light', 'S3_Light', np.float64(0.969))
+('S1_Light', 'S4_Light', np.float64(0.928))
+('S2_Light', 'S3_Light', np.float64(0.969))
+('S2_Light', 'S4_Light', np.float64(0.931))
+('S3_Light', 'S4_Light', np.float64(0.938))
+
+== S5_CO2_Slope: look-back vs look-forward windows (corr, within-session) ==
+sess  window_samples  corr_lookback  corr_lookforward
+   A               2          0.310             0.290
+   A               3          0.441             0.401
+   A               5          0.590             0.507
+   A              10          0.786             0.606
+   A              20          0.955             0.677
+   A              40          0.918             0.699
+   B               2         -0.014            -0.148
+   B               3         -0.008            -0.181
+   B               5          0.051            -0.191
+   B              10          0.258            -0.192
+   B              20          0.794            -0.127
+   B              40          0.601            -0.178
+   C               2          0.321             0.304
+   C               3          0.454             0.424
+   C               5          0.608             0.553
+   C              10          0.811             0.710
+   C              20          0.982             0.836
+   C              40          0.968             0.855

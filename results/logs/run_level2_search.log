@@ -1,0 +1,48 @@
+KNN xong: 36 cấu hình, 5s
+RF xong: 48 cấu hình, 48s
+
+Cấu hình đã chọn:
+ {
+  "KNN": {
+    "params": {
+      "n_neighbors": 1,
+      "weights": "uniform",
+      "metric": "euclidean"
+    },
+    "val_mean_macro_f1": 0.9542739808744907,
+    "val_fold1": 0.9760267417908757,
+    "val_fold2": 0.9325212199581056
+  },
+  "RF": {
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 10,
+      "min_samples_leaf": 1,
+      "class_weight": null
+    },
+    "val_mean_macro_f1": 0.9137106727335558,
+    "val_fold1": 0.9086742141482668,
+    "val_fold2": 0.9187471313188449
+  }
+}
+
+Baseline KNN (k=5) validation: 0.9485
+Baseline RF (300 cây, mặc định) validation: 0.8907
+
+Top 5 KNN:
+  n_neighbors  weights    metric  fold1_E1toE2  fold2_E2toE1  mean_macro_f1
+         1.0  uniform euclidean        0.9760        0.9325         0.9543
+         1.0 distance euclidean        0.9760        0.9325         0.9543
+         3.0 distance euclidean        0.9809        0.9258         0.9533
+         3.0  uniform euclidean        0.9814        0.9233         0.9524
+         3.0  uniform manhattan        0.9679        0.9358         0.9519
+
+Top 5 RF:
+  n_estimators  max_depth  min_samples_leaf class_weight  fold1_E1toE2  fold2_E2toE1  mean_macro_f1
+        100.0       10.0               1.0          NaN        0.9087        0.9187         0.9137
+        100.0        NaN               1.0          NaN        0.9029        0.9187         0.9108
+        100.0       20.0               1.0          NaN        0.9029        0.9187         0.9108
+        300.0        NaN               1.0     balanced        0.8887        0.9262         0.9074
+        300.0       20.0               1.0     balanced        0.8887        0.9262         0.9074
+
+Đã lưu bảng, hình và best_config.json

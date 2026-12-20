@@ -1,0 +1,29 @@
+== 1. Cấu trúc lỗi (gộp 3 đợt) ==
+    model  n_errors  error_rate  pct_adjacent_class(|d|=1)  pct_far(|d|>=2)  miss_occupancy(thật>0, đoán 0)  false_occupied(thật 0, đoán>0)
+ RF tuned       609      0.0885                     0.5649           0.4351                          0.1189                          0.0036
+KNN tuned       445      0.0646                     0.5438           0.4562                          0.0368                          0.0062
+
+== 2. Tỉ lệ lỗi theo khoảng cách tới điểm đổi nhãn (phút) — gộp 3 đợt ==
+    model dist_to_label_change_min    n  error_rate  error_rate_if_true_occupied
+ RF tuned                       <5  398      0.2915                       0.3262
+ RF tuned                     5–15  733      0.1896                       0.2383
+ RF tuned                    15–30  822      0.1922                       0.2669
+ RF tuned                    30–60  597      0.1843                       0.3323
+ RF tuned                      >60 4335      0.0198                       0.8958
+KNN tuned                       <5  398      0.2739                       0.2923
+KNN tuned                     5–15  733      0.1351                       0.1687
+KNN tuned                    15–30  822      0.0718                       0.0980
+KNN tuned                    30–60  597      0.1541                       0.2492
+KNN tuned                      >60 4335      0.0198                       0.8958
+Số điểm đổi nhãn trong các đợt giữ lại: 27
+
+== 3. Phiên C: recall theo mức ánh sáng ==
+    model  true_class  low_light(S1&S2<20 lux)   n  recall  pred_0  pred_1
+ RF tuned           2                    False  93  0.3656  0.0000  0.0000
+ RF tuned           3                    False  17  0.8824  0.0000  0.0000
+ RF tuned           3                     True 184  0.0000  1.0000  0.0000
+KNN tuned           2                    False  93  0.0860  0.0000  0.0215
+KNN tuned           3                    False  17  1.0000  0.0000  0.0000
+KNN tuned           3                     True 184  0.0000  0.3641  0.5815
+
+Đã lưu.

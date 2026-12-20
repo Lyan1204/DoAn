@@ -1,0 +1,35 @@
+Train: [6477, 459, 655, 493] | Test: [1751, 0, 93, 201]
+Cấu hình đã chốt: {"KNN": {"n_neighbors": 1, "weights": "uniform", "metric": "euclidean"}, "RF": {"n_estimators": 100, "max_depth": 10, "min_samples_leaf": 1, "class_weight": null}}
+
+== Test (phiên C) ==
+                model  macro_f1_seed42  macro_f1_mean  macro_f1_sd  macro_f1_4cls  accuracy     R0     R2     R3     P0     P2     P3  fit_s  predict_s
+   KNN baseline (k=5)           0.4052         0.4052       0.0000         0.3039    0.8675 0.9989 0.0860 0.0846 0.9787 0.1667 0.1717 0.0034     0.0468
+            KNN tuned           0.4122         0.4122       0.0000         0.3091    0.8675 0.9989 0.0860 0.0846 0.9631 0.4211 0.1700 0.0035     0.0428
+RF baseline (300 cây)           0.5324         0.5417       0.0047         0.3993    0.8807 1.0000 0.3656 0.0796 0.9049 0.9714 0.2133 0.8343     0.0157
+             RF tuned           0.5288         0.5410       0.0061         0.3966    0.8802 1.0000 0.3656 0.0746 0.9049 0.9444 0.2027 0.2802     0.0059
+   Hằng (luôn đoán 0)           0.3075         0.3075       0.0000         0.2306    0.8562 1.0000 0.0000 0.0000 0.8562 0.0000 0.0000    NaN        NaN
+
+Confusion matrix KNN tuned (hàng = thật, cột = dự đoán):
+ [[1749    1    1    0]
+ [   0    0    0    0]
+ [   0    2    8   83]
+ [  67  107   10   17]]
+
+Confusion matrix RF tuned (hàng = thật, cột = dự đoán):
+ [[1751    0    0    0]
+ [   0    0    0    0]
+ [   0    0   34   59]
+ [ 184    0    2   15]]
+
+== Block bootstrap (2000 lần, khối 59 mẫu ≈ 30 phút, 35 khối) ==
+                                  quantity   point  ci95_low  ci95_high  P(diff>0)
+                        KNN baseline (k=5)  0.4052    0.3615     0.4974        NaN
+                                 KNN tuned  0.4122    0.3560     0.4949        NaN
+                     RF baseline (300 cây)  0.5324    0.3379     0.6091        NaN
+                                  RF tuned  0.5288    0.3354     0.6091        NaN
+                      RF tuned − KNN tuned  0.1166   -0.0245     0.1671     0.6345
+RF baseline (300 cây) − KNN baseline (k=5)  0.1273   -0.0352     0.1935     0.6345
+          RF tuned − RF baseline (300 cây) -0.0037   -0.0071     0.0000     0.0000
+            KNN tuned − KNN baseline (k=5)  0.0070   -0.0181     0.0313     0.4660
+
+Đã lưu.

@@ -1,0 +1,21 @@
+Spearman (top 5):
+  feature  spearman_with_label
+S1_Light                0.719
+S2_Light                0.713
+S2_Sound                0.675
+S3_Light                0.662
+S3_Sound                0.649
+
+CO2 slope window check:
+ session    n  corr_backward_25  corr_forward_25  corr_centered_25
+      A 5305            0.9737           0.6921            0.8149
+      B 2779            0.9995          -0.1712           -0.0474
+      C 2045            0.9998           0.8546            0.8990
+
+Khoảng cách lấy mẫu:
+ ts
+30–31 s      9987
+61–62 s       133
+92 s            1
+154–215 s       4
+1532 s          1

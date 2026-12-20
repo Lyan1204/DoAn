@@ -1,0 +1,21 @@
+model,type,variant,mean_delta,n_folds_worse,n_folds_better
+KNN,drop-one,bỏ CO2,0.028170559273914358,0,3
+KNN,drop-one,bỏ Light,-0.21747198271315837,2,1
+KNN,drop-one,bỏ PIR,-0.0029518338246451448,1,2
+KNN,drop-one,bỏ Sound,-0.0012941765325075738,1,2
+KNN,drop-one,bỏ Temp,0.0295269089380721,2,1
+KNN,keep-only,chỉ CO2,-0.2734159915215067,2,1
+KNN,keep-only,chỉ Light,0.07135280826462859,0,3
+KNN,keep-only,chỉ PIR,-0.61342883129491,3,0
+KNN,keep-only,chỉ Sound,-0.2593922803199737,2,1
+KNN,keep-only,chỉ Temp,-0.4202040232915912,3,0
+RF,drop-one,bỏ CO2,0.012851249546087887,0,3
+RF,drop-one,bỏ Light,-0.2724605945736354,3,0
+RF,drop-one,bỏ PIR,-0.0037633244202318248,1,2
+RF,drop-one,bỏ Sound,-0.0012491358651888218,1,2
+RF,drop-one,bỏ Temp,-0.009267800665165951,1,2
+RF,keep-only,chỉ CO2,-0.2621673914897446,3,0
+RF,keep-only,chỉ Light,0.07668684632072882,0,3
+RF,keep-only,chỉ PIR,-0.2786983222916306,2,1
+RF,keep-only,chỉ Sound,-0.2065554015099609,2,1
+RF,keep-only,chỉ Temp,-0.427973156050149,3,0

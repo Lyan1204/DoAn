@@ -1,0 +1,3 @@
+model,n_occupied_far,n_from_C_class3,n_errors,n_errors_from_C_class3
+RF tuned,96,85,86,85
+KNN tuned,96,85,86,85

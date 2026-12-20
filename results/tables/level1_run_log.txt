@@ -1,0 +1,43 @@
+Đặc trưng (16): ['S1_Temp', 'S2_Temp', 'S3_Temp', 'S4_Temp', 'S1_Light', 'S2_Light', 'S3_Light', 'S4_Light', 'S1_Sound', 'S2_Sound', 'S3_Sound', 'S4_Sound', 'S5_CO2', 'S5_CO2_Slope', 'S6_PIR', 'S7_PIR']
+
+== Validation (Macro-F1 trên đủ 4 lớp, mỗi fold đều có đủ 4 lớp) ==
+train   fold   model  macro_f1_val  sd_over_seeds
+    A E1->E2      RF        0.9109         0.0102
+    A E1->E2     KNN        0.9019         0.0000
+    A E1->E2 Hằng(0)        0.2149         0.0000
+    A E2->E1      RF        0.9199         0.0047
+    A E2->E1     KNN        0.9242         0.0000
+    A E2->E1 Hằng(0)        0.1675         0.0000
+  A+B E1->E2      RF        0.8904         0.0209
+  A+B E1->E2     KNN        0.9696         0.0000
+  A+B E1->E2 Hằng(0)        0.2149         0.0000
+  A+B E2->E1      RF        0.9163         0.0047
+  A+B E2->E1     KNN        0.9273         0.0000
+  A+B E2->E1 Hằng(0)        0.1675         0.0000
+
+Trung bình Macro-F1 validation (RF,KNN x 2 fold): {'A': 0.9142, 'A+B': 0.9259}
+Quy tắc: A+B nếu hơn A tối thiểu 0.01 -> chọn: A+B
+
+Train: [6477, 459, 655, 493] | Test: [1751, 0, 93, 201]
+
+== Kết quả test (phiên C) ==
+  model  macro_f1_present(0,2,3)  macro_f1_4cls  accuracy     P0  P1     P2     P3     R0  R1     R2     R3   F1_0  F1_1   F1_2   F1_3  fit_s  predict_s
+     RF                   0.5324         0.3993    0.8807 0.9049 0.0 0.9714 0.2133 1.0000 0.0 0.3656 0.0796 0.9501   0.0 0.5312 0.1159 0.8369     0.0161
+    KNN                   0.4052         0.3039    0.8675 0.9787 0.0 0.1667 0.1717 0.9989 0.0 0.0860 0.0846 0.9887   0.0 0.1135 0.1133 0.0036     0.0460
+Hằng(0)                   0.3075         0.2306    0.8562 0.8562 0.0 0.0000 0.0000 1.0000 0.0 0.0000 0.0000 0.9226   0.0 0.0000 0.0000    NaN        NaN
+
+RF Macro-F1 theo 5 seed: [0.5324, 0.5441, 0.5441, 0.5441, 0.5441] | trung bình 0.5417, sd 0.0047
+
+Confusion matrix RF (hàng = thật 0..3, cột = dự đoán 0..3):
+ [[1751    0    0    0]
+ [   0    0    0    0]
+ [   0    0   34   59]
+ [ 184    0    1   16]]
+
+Confusion matrix KNN (hàng = thật 0..3, cột = dự đoán 0..3):
+ [[1749    1    1    0]
+ [   0    0    0    0]
+ [   0    3    8   82]
+ [  38  107   39   17]]
+
+Đã lưu bảng/hình vào results

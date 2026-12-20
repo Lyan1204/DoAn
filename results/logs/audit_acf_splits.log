@@ -1,0 +1,39 @@
+== Lag (mẫu) khi ACF đầu tiên < 0.5 / < 0.2 (None = không giảm tới ngưỡng trong 480 mẫu ≈ 4 h) ==
+                 var  A_lag<0.5  A_lag<0.2  C_lag<0.5  C_lag<0.2  A_min<0.5  A_min<0.2  C_min<0.5  C_min<0.2
+             S1_Temp        398        NaN        292        NaN      202.3        NaN      148.4        NaN
+             S2_Temp        144      319.0        264      437.0       73.2      162.2      134.2      222.1
+             S3_Temp        406        NaN        291        NaN      206.4        NaN      147.9        NaN
+             S4_Temp        390        NaN        315        NaN      198.2        NaN      160.1        NaN
+            S1_Light        173        NaN         53       85.0       87.9        NaN       26.9       43.2
+            S2_Light         97      163.0         53       85.0       49.3       82.9       26.9       43.2
+            S3_Light        158      340.0         42       66.0       80.3      172.8       21.4       33.6
+            S4_Light        323      479.0         96      205.0      164.2      243.5       48.8      104.2
+            S1_Sound          1      138.0          1        8.0        0.5       70.2        0.5        4.1
+            S2_Sound          2      109.0          2       73.0        1.0       55.4        1.0       37.1
+            S3_Sound          2       86.0          2       43.0        1.0       43.7        1.0       21.9
+            S4_Sound          1       70.0          1       10.0        0.5       35.6        0.5        5.1
+              S5_CO2        235      427.0        186      280.0      119.5      217.1       94.6      142.3
+        S5_CO2_Slope         70      136.0         96      144.0       35.6       69.1       48.8       73.2
+              S6_PIR          2      142.0         29      155.0        1.0       72.2       14.7       78.8
+              S7_PIR          8      152.0         58      204.0        4.1       77.3       29.5      103.7
+Room_Occupancy_Count        144      245.0        141      218.0       73.2      124.5       71.7      110.8
+
+Chia ngẫu nhiên 80/20: tỉ lệ mẫu test có >=1 hàng xóm liền kề (±30 s) nằm trong train: 0.960
+P(y_t = y_{t-1}) = 0.99724
+
+Điểm cắt giữa hai đợt có người E1/E2: 2017-12-23 03:44:12.500000
+
+== Phân bố lớp theo từng phương án chia ==
+                      Phương án / tập  lớp 0  lớp 1  lớp 2  lớp 3  tổng
+   P1 chia 60/20/20 theo hàng — train   4470    459    655    493  6077
+                             P1 — val   2007      0      0     19  2026
+                            P1 — test   1751      0     93    182  2026
+P2 theo ngày lịch — test = 2018-01-11   1048      0      0      0  1048
+                P2 — val = 2018-01-10    703      0     93    201   997
+           P3 phiên — train/val = A+B   6477    459    655    493  8084
+                        P3 — test = C   1751      0     93    201  2045
+           P3 — E1 (A trước điểm cắt)   1070    205    257    363  1895
+             P3 — E2 (A sau điểm cắt)   2628    254    398    130  3410
+            P3 — B (phòng trống 24 h)   2779      0      0      0  2779
+
+E1 rows: 1895  E2 rows (gồm cả phần phòng trống 12-24): 3410

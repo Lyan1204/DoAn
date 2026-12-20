@@ -1,0 +1,35 @@
+import pandas as pd, numpy as np
+import os
+P = os.environ.get('DATA_PATH', 'data/raw/Occupancy_Estimation.csv')
+df = pd.read_csv(P)
+df['ts'] = pd.to_datetime(df['Date'] + ' ' + df['Time'], format='%Y/%m/%d %H:%M:%S')
+y = 'Room_Occupancy_Count'
+dt = df['ts'].diff().dt.total_seconds()
+# phiên đo: ngắt khi khoảng cách > 1 giờ
+df['session'] = (dt > 3600).fillna(False).cumsum()
+names = {0:'A',1:'B',2:'C'}
+df['sess'] = df['session'].map(names)
+print('Sessions:')
+s = df.groupby('sess').agg(rows=('ts','size'), start=('ts','min'), end=('ts','max'))
+s['hours'] = ((s['end']-s['start']).dt.total_seconds()/3600).round(2)
+print(s)
+print('total hours', round(s['hours'].sum(),2))
+print()
+print('Class counts per session:')
+print(df.groupby(['sess',y]).size().unstack(fill_value=0))
+print()
+# khoảng trống trong phiên
+within = dt.where(df['session'].eq(df['session'].shift(1)))
+cats = pd.cut(within.dropna(), [0,40,70,100,300,5000], labels=['~30-31s','~61-62s','~92s','154-215s','>5000s? (1532s)'])
+print('within-session gap categories:\n', cats.value_counts().sort_index())
+print('largest within-session gaps (s):', sorted(within.dropna().unique())[-5:])
+# phân đoạn nhãn (run-length)
+df['run'] = (df[y] != df[y].shift(1)).cumsum()
+runs = df.groupby('run').agg(sess=('sess','first'), label=(y,'first'), start=('ts','min'), end=('ts','max'), n=('ts','size'))
+print()
+print('Số lần đổi nhãn:', len(runs)-1, '| độ dài run trung vị (mẫu):', runs['n'].median())
+print('Hành vi chuyển nhãn đủ chi tiết (run) cho các lớp >0 và 0 dài):')
+pd.set_option('display.width',200)
+print(runs[['sess','label','start','end','n']].to_string())
+print()
+print('P(y_t == y_{t-1}):', round((df[y]==df[y].shift(1))[1:].mean(),5))

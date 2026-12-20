@@ -1,0 +1,23 @@
+{
+  "KNN": {
+    "params": {
+      "n_neighbors": 1,
+      "weights": "uniform",
+      "metric": "euclidean"
+    },
+    "val_mean_macro_f1": 0.9542739808744907,
+    "val_fold1": 0.9760267417908757,
+    "val_fold2": 0.9325212199581056
+  },
+  "RF": {
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 10,
+      "min_samples_leaf": 1,
+      "class_weight": null
+    },
+    "val_mean_macro_f1": 0.9137106727335558,
+    "val_fold1": 0.9086742141482668,
+    "val_fold2": 0.9187471313188449
+  }
+}
